@@ -1,11 +1,13 @@
-$mainColor: #22232c;
-$textColor: #c1c2c5;
+$mainColor: #0a0a0a;
+$textColor: #ffffff;
 $mainFont: Roboto;
 
-$secondaryColor: rgba(12, 12, 12, 0.4);
-$secondaryColorHighlight: #33343F;
+$accentColor: #00ff00;
+$accentColorDim: rgba(0, 255, 0, 0.6);
+$secondaryColor: rgba(0, 0, 0, 0.6);
+$secondaryColorHighlight: rgba(0, 255, 0, 0.15);
 $secondaryColorLight: rgba(0, 0, 0, 0.5);
-$secondaryColorDark: rgba(12, 12, 12, 0.8);
+$secondaryColorDark: rgba(0, 0, 0, 0.8);
 
 $gridCols: 5;
 $gridRows: 5;
@@ -144,28 +146,30 @@ button:active {
     font-size: 16px;
     text-align: center;
     outline: none;
-    border: none;
+    border: 1px solid $accentColor;
     color: #fff;
-    background-color: $secondaryColor;
+    background-color: rgba(0, 0, 0, 0.6);
     &:focus-within {
-      background-color: $secondaryColorDark;
+      background-color: $secondaryColorHighlight;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
     }
   }
 
   .inventory-control-button {
     font-size: 14px;
     color: #fff;
-    background-color: $secondaryColor;
+    background-color: rgba(0, 0, 0, 0.6);
     transition: 200ms;
     padding: 12px 8px;
     border-radius: 2.5%;
-    border: none;
+    border: 1px solid $accentColor;
     text-transform: uppercase;
     font-family: $mainFont;
     width: 100%;
     font-weight: 500;
     &:hover {
-      background-color: $secondaryColorDark;
+      background-color: $secondaryColorHighlight;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
     }
   }
 }
@@ -266,9 +270,39 @@ button:active {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid $accentColor;
+  border-bottom: none;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 3px 3px 0 0;
+  gap: 16px;
   p {
     font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
   }
+}
+
+.inventory-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-server-logo {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $accentColor;
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 2px;
 }
 
 .inventory-grid-container {
@@ -278,11 +312,16 @@ button:active {
   grid-auto-rows: $gridSize + 0.22vh;
   gap: $gridGap;
   overflow-y: scroll;
+  padding: 12px;
+  border: 1px solid $accentColor;
+  border-top: none;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 0 0 3px 3px;
 }
 
 // inventory slots
 .inventory-slot {
-  background-color: $secondaryColor;
+  background-color: rgba(0, 0, 0, 0.8);
   background-repeat: no-repeat;
   background-position: center;
   border-radius: 2.5%;
@@ -290,19 +329,20 @@ button:active {
   position: relative;
   background-size: 7vh;
   color: $textColor;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
+  border-color: $accentColor;
+  border-style: solid;
   border-width: 1px;
+  box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2), 0 0 10px rgba(0, 255, 0, 0.15);
 }
 
 .inventory-slot-label-box {
-  background-color: $mainColor;
+  background-color: rgba(0, 0, 0, 0.9);
   color: $textColor;
   text-align: center;
   border-bottom-left-radius: 0.25vh;
   border-bottom-right-radius: 0.25vh;
-  border-top-color: rgba(0, 0, 0, 0.2);
-  border-top-style: inset;
+  border-top-color: rgba(0, 255, 0, 0.3);
+  border-top-style: solid;
   border-top-width: 1px;
 }
 
@@ -511,10 +551,12 @@ button:active {
 
 .weight-bar {
   background: rgba(0, 0, 0, 0.4);
-  border: 1px inset rgba(0, 0, 0, 0.1);
+  border: 1px solid $accentColor;
   height: 0.8vh;
   border-radius: 5%;
   overflow: hidden;
+  margin-top: -1px;
+  border-radius: 0 0 3px 3px;
 }
 
 .transition-fade-enter {
